@@ -1,0 +1,120 @@
+	<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<title>Emulator [Tools] — Download Emulator NES</title>
+<style>
+:root{--blue:#2f7df6;--blue2:#1758d5;--ink:#172c4d;--muted:#637693;--line:#dce7f7;--pink:#ff4e7b;--bg:#f3f7ff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#f3f7ff,#f8fbff 50%,#edf4ff);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px}
+.shell{max-width:700px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 22px 55px rgba(34,75,140,.11)}
+.hero{text-align:center;padding:32px 22px 27px;background:linear-gradient(180deg,#f9fbff,#fff)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d4e3ff;background:#fff;color:#235fce;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1px}
+.logo{width:90px;height:90px;margin:22px auto 12px;border-radius:27px;background:linear-gradient(145deg,#3888ff,#1458db);display:grid;place-items:center;box-shadow:0 14px 30px rgba(42,111,238,.23);font-size:42px}
+h1{font-size:clamp(27px,6vw,36px);margin:0;letter-spacing:-1.2px;color:#152b4a}
+h1 span{color:#2e7cf5}
+.hero p{color:var(--muted);line-height:1.6;margin:10px 0 0;font-size:14px}
+.content{padding:24px 26px 22px}
+.section-title{font-size:12px;letter-spacing:1.2px;color:#7185a4;font-weight:800;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.download-card{border:1px solid var(--line);border-radius:23px;padding:18px 14px 16px;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s;background:#fff}
+.download-card:hover{transform:translateY(-3px);border-color:#b7d0ff;box-shadow:0 10px 24px rgba(48,111,214,.08)}
+.icon-box{height:82px;width:82px;border-radius:24px;margin:0 auto 10px;display:grid;place-items:center;font-size:40px}
+.icon-box.pc{background:#e8f1ff}
+.icon-box.mobile{background:#e6fbf1}
+.card-title{font-weight:750;font-size:16px;margin:0 0 6px}
+.card-desc{font-size:12px;color:var(--muted);margin:0 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:13px;padding:12px 14px;font-size:13px;font-weight:800;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn-blue{background:linear-gradient(90deg,#3c86ff,#2569e9);color:#fff;box-shadow:0 8px 18px rgba(44,113,238,.18)}
+.btn-green{background:linear-gradient(90deg,#22c879,#0eb86a);color:white;box-shadow:0 8px 18px rgba(23,187,112,.16)}
+.btn-pink{background:linear-gradient(90deg,#ff5c83,#ed3470);color:#fff;box-shadow:0 9px 20px rgba(245,66,119,.17);margin-top:12px}
+.btn-guide{background:linear-gradient(90deg,#347ff2,#2165dd);color:#fff;box-shadow:0 9px 20px rgba(46,113,233,.18);margin-top:12px;cursor:pointer;border:0;width:100%}
+.guide{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.guide summary{list-style:none;cursor:pointer;padding:15px 17px;font-weight:800;color:#2d65c9;font-size:13px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:"⌄";float:right}
+.guide[open] summary:after{content:"⌃"}
+.guide-body{padding:0 17px 15px;color:#617490;font-size:13px;line-height:1.7}
+.guide-body ol{padding-left:19px;margin:4px 0}
+.footer{text-align:center;border-top:1px solid #e7eef9;padding:20px 16px 23px;color:#7285a3;font-size:11px;line-height:1.7}
+.footer strong{display:block;color:#456387;font-size:12px}
+@media(max-width:480px){body{padding:12px}.shell{border-radius:25px}.hero{padding:26px 15px 22px}.content{padding:21px 16px}.cards{gap:9px}.download-card{padding:14px 10px;border-radius:19px}.icon-box{width:70px;height:70px;border-radius:21px;font-size:35px}.card-title{font-size:14px}.btn{font-size:12px;padding:11px 9px}.hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="pill">🧩 &nbsp; RETRO GAMING TOOLS</div>
+    <div class="logo" aria-hidden="true">🧰</div>
+    <h1>Emulator <span>[Tools]</span></h1>
+    <p>Kumpulan tools emulator untuk menikmati game retro.<br>Pilih versi PC atau Android sesuai perangkatmu.</p>
+  </header>
+  <section class="content">
+    <h2 class="section-title">PILIH PLATFORM</h2>
+    <div class="cards">
+      <article class="download-card">
+        <div class="icon-box pc" aria-hidden="true">🗃️</div>
+        <h3 class="card-title">Emulator PC</h3>
+        <p class="card-desc">Windows · NES Emulator</p>
+        <a class="btn btn-blue" href="#">⬇️ Download PC</a>
+      </article>
+      <article class="download-card">
+        <div class="icon-box mobile" aria-hidden="true">📦</div>
+        <h3 class="card-title">Emulator Android</h3>
+        <p class="card-desc">Android · APK</p>
+        <a class="btn btn-green" href="#" id="android-download">⬇️ Download Android</a>
+      </article>
+    </div>
+    <a class="btn btn-pink" href="#" id="support-link">♡ &nbsp; Support Saya &nbsp; ↗</a>
+    <details class="guide">
+      <summary>📖 &nbsp; Panduan Instalasi Lengkap</summary>
+      <div class="guide-body">
+        <strong>🪟 Instalasi Emulator di PC / Windows</strong>
+        <ol>
+          <li>Tekan tombol <b>Download PC</b> dan simpan file emulator di komputer.</li>
+          <li>Jika file berupa ZIP, klik kanan file lalu pilih <b>Extract All / Ekstrak Semua</b>. Tunggu sampai proses selesai.</li>
+          <li>Buka folder hasil ekstrak. Cari file aplikasi emulator (biasanya berekstensi <b>.exe</b>) lalu klik dua kali untuk menjalankannya.</li>
+          <li>Jika Windows menampilkan konfirmasi keamanan, pastikan file berasal dari sumber yang kamu percaya sebelum memilih untuk menjalankan.</li>
+          <li>Di dalam emulator, buka menu <b>File → Open</b> (atau menu sejenis), lalu pilih file game NES yang kamu miliki dan kompatibel.</li>
+          <li>Untuk mengatur kontrol, buka menu <b>Settings / Input / Controls</b> pada emulator. Atur tombol keyboard atau controller sesuai kebutuhan.</li>
+        </ol>
+        <strong>🤖 Instalasi Emulator di Android</strong>
+        <ol>
+          <li>Tekan tombol <b>Download Android</b> dan tunggu APK selesai diunduh.</li>
+          <li>Buka file APK dari notifikasi download atau folder <b>Download</b>.</li>
+          <li>Jika Android meminta izin instalasi dari sumber tersebut, buka pengaturan yang ditampilkan dan izinkan hanya untuk aplikasi/file yang kamu percaya. Setelah selesai, kamu dapat mematikan kembali izin tersebut.</li>
+          <li>Lanjutkan proses instalasi, kemudian tekan <b>Buka</b> untuk menjalankan emulator.</li>
+          <li>Di emulator, pilih menu untuk membuka atau menambahkan game, lalu cari file NES yang kamu miliki di penyimpanan perangkat.</li>
+          <li>Jika tersedia, buka pengaturan kontrol untuk menyesuaikan tombol virtual, layar, atau controller.</li>
+        </ol>
+        <strong>💡 Tips jika emulator tidak bisa dibuka</strong>
+        <ol>
+          <li>Pastikan file unduhan selesai dan tidak rusak; unduh ulang jika perlu.</li>
+          <li>Pastikan versi emulator sesuai perangkat dan sistem operasi.</li>
+          <li>Gunakan file game yang sesuai dengan emulator serta kamu punya hak untuk menggunakannya.</li>
+          <li>Unduh aplikasi hanya dari sumber tepercaya dan periksa file sebelum instalasi.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+  <footer class="footer">
+    <strong>Emulator [Tools]</strong>
+    Retro emulator tools untuk PC dan Android.<br>
+    <span>© <span id="year"></span> Emulator [Tools]</span>
+  </footer>
+</main>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Ganti URL # di bawah dengan tautan download milikmu:
+const DOWNLOAD_PC = "https://www.mesen.ca/";
+const DOWNLOAD_ANDROID = "https://sourceforge.net/projects/nesoid/files/latest/download";
+const SUPPORT_URL = "https://sociabuzz.com/toobey/tribe";
+document.getElementById('pc-download').href = DOWNLOAD_PC;
+document.getElementById('android-download').href = DOWNLOAD_ANDROID;
+document.getElementById('support-link').href = SUPPORT_URL;
+</script>
+</body>
+</html>
