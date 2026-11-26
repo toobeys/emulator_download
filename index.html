@@ -3,417 +3,518 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emulator [Tools]</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09051b">
+<title>Emulator [Tools] — Download Emulator NES</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 :root{
-  --bg:#09051a;
-  --text:#f4efff;
-  --muted:#a9a0c8;
+  --bg:#09051b;
+  --panel:#17102f;
+  --panel2:#120b28;
+  --ink:#f6f4ff;
+  --muted:#b8afd4;
+  --line:#40315f;
+  --pink:#ff3ba8;
+  --cyan:#28d9f1;
+  --orange:#ff9f2e;
+  --lime:#62f477
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box}
 
 body{
+  margin:0;
   min-height:100vh;
-  font-family:Inter,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 20% 15%,rgba(120,50,190,.18),transparent 35%),
-    radial-gradient(circle at 85% 80%,rgba(20,150,190,.12),transparent 35%),
-    #09051a;
-  overflow-x:hidden;
+  padding:46px 24px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle,rgba(154,132,209,.18) 1px,transparent 1.5px),
+    radial-gradient(ellipse at 50% 62%,rgba(81,33,144,.34),transparent 58%);
+  background-size:24px 24px,100% 100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink)
 }
 
-/* Background grid */
-
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);
-  background-size:24px 24px;
-  opacity:.3;
+.shell{
+  width:100%;
+  max-width:1010px;
+  margin:0 auto;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  box-shadow:none!important
 }
 
-/* Main */
+.hero{
+  text-align:left;
+  padding:20px 0 30px;
+  background:transparent
+}
 
-.container{
-  width:min(1100px,92%);
-  margin:auto;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+.pill{
+  display:inline-flex;
   align-items:center;
-  padding:55px 0 30px;
-  position:relative;
-  z-index:1;
-}
-
-.header{
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.label{
-  display:inline-block;
+  gap:8px;
+  border:0;
+  background:transparent;
+  color:var(--pink);
+  border-radius:0;
+  padding:0;
   font-size:11px;
-  letter-spacing:3px;
-  padding:9px 16px;
-  border:1px solid rgba(176,123,255,.3);
-  border-radius:30px;
-  color:#c6a6ff;
-  background:rgba(115,65,170,.12);
-  margin-bottom:20px;
+  font-weight:900;
+  letter-spacing:1.3px
 }
+
+.logo{display:none}
 
 h1{
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(30px,5vw,54px);
-  font-weight:800;
-  letter-spacing:2px;
-  background:linear-gradient(90deg,#ff9b67,#ff65bd,#a78bfa);
+  font-size:clamp(30px,5.4vw,43px);
+  margin:14px 0 0;
+  letter-spacing:-1px;
+  color:#f7f4ff;
+  font-weight:850
+}
+
+h1 span{
+  background:linear-gradient(90deg,#ff3da8,#ffbd39);
   -webkit-background-clip:text;
   background-clip:text;
-  color:transparent;
-  margin-bottom:15px;
+  color:transparent
 }
 
-.subtitle{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  max-width:600px;
-  margin:auto;
+.hero p{
+  color:#bcb5db;
+  line-height:1.6;
+  margin:10px 0 0;
+  font-size:15px
 }
 
-/* Cards */
+.content{padding:0 0 24px}
 
+.section-title{
+  font-size:11px;
+  letter-spacing:1.3px;
+  color:#ff4db3;
+  font-weight:900;
+  margin:0 0 14px
+}
+
+/* DOWNLOAD CARDS */
 .cards{
-  width:100%;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  gap:18px
 }
 
 .download-card{
-  aspect-ratio:1 / 1;
-  min-width:0;
   position:relative;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:22px 20px 20px;
+  text-align:left;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  background:linear-gradient(145deg,rgba(30,19,59,.96),rgba(17,10,39,.98));
+  box-shadow:0 8px 22px rgba(0,0,0,.12);
   overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:25px 20px;
-  border-radius:24px;
-  border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(145deg,rgba(29,22,49,.96),rgba(15,10,30,.96));
-  transition:.3s ease;
-}
 
-.download-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(255,255,255,.25);
-  box-shadow:0 15px 35px rgba(0,0,0,.25);
+  /* Square card */
+  aspect-ratio:1/1;
+  display:flex;
+  flex-direction:column
 }
 
 .download-card:after{
   content:"";
   position:absolute;
-  top:0;
-  left:15%;
-  width:70%;
-  height:2px;
-  background:#ff9c67;
-  box-shadow:0 0 15px currentColor;
+  bottom:0;
+  left:0;
+  right:0;
+  height:6px;
+  background:var(--orange);
+  border-radius:0 0 22px 22px
 }
 
-.download-card:nth-child(2):after{
-  background:#55d9e8;
+.download-card:nth-child(2):after{background:var(--cyan)}
+.download-card:nth-child(3):after{background:#a78bfa}
+
+.download-card:hover{
+  transform:translateY(-4px);
+  border-color:#7860a8;
+  box-shadow:0 12px 28px rgba(0,0,0,.3)
 }
 
-.download-card:nth-child(3):after{
-  background:#a995f9;
-}
-
-/* Icons */
-
+/* ICONS */
 .icon-box{
-  width:74px;
-  height:74px;
-  border-radius:22px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:35px;
-  margin-bottom:20px;
-  background:linear-gradient(135deg,#ffb36c,#e86694);
-  box-shadow:0 8px 25px rgba(255,120,100,.15);
+  height:62px;
+  width:62px;
+  flex-shrink:0;
+  border-radius:17px;
+  margin:0 0 18px;
+  display:grid;
+  place-items:center;
+  font-size:30px
 }
 
-.icon-box.android{
-  background:linear-gradient(135deg,#57dbe9,#7767ec);
-  box-shadow:0 8px 25px rgba(70,210,230,.15);
+.icon-box.pc{
+  background:linear-gradient(135deg,#ffb12e,#ff3c99)
+}
+
+.icon-box.mobile{
+  background:linear-gradient(135deg,#2ddaf2,#7065ff)
 }
 
 .icon-box.ios{
-  background:linear-gradient(135deg,#b7b8c9,#71758e);
-  box-shadow:0 8px 25px rgba(150,155,180,.15);
+  background:linear-gradient(135deg,#b8b8c9,#7475a7)
 }
 
 .card-title{
-  font-family:Orbitron,sans-serif;
+  font-weight:800;
   font-size:18px;
-  font-weight:700;
-  text-align:center;
-  margin-bottom:9px;
+  margin:0 0 7px;
+  color:#fff
 }
 
 .card-desc{
   font-size:12px;
-  color:var(--muted);
-  text-align:center;
-  margin-bottom:22px;
+  color:#b8afd4;
+  margin:0 0 17px
 }
 
-/* Buttons */
-
+/* DOWNLOAD BUTTONS */
 .btn{
-  width:100%;
-  max-width:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
   text-decoration:none;
-  text-align:center;
-  padding:12px 15px;
   border-radius:12px;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1px;
-  transition:.25s;
-  margin-top:auto;
+  padding:13px 15px;
+  font-size:13px;
+  font-weight:850;
+  transition:filter .2s,transform .2s;
+  letter-spacing:.15px;
+  margin-top:auto
 }
 
 .btn:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.1);
+  filter:brightness(1.12);
+  transform:translateY(-2px)
 }
 
-.btn-pc{
-  background:linear-gradient(90deg,#e98651,#d9587f);
-  color:#fff;
-  box-shadow:0 5px 16px rgba(220,100,100,.15);
+.btn-blue{
+  background:linear-gradient(90deg,#ff9e29,#ff3da2);
+  color:#140b28;
+  box-shadow:0 8px 18px rgba(255,80,160,.12)
 }
 
-.btn-android{
-  background:linear-gradient(90deg,#269cb1,#6964d9);
-  color:#fff;
-  box-shadow:0 5px 16px rgba(80,180,220,.15);
+.btn-green{
+  background:linear-gradient(90deg,#27d9ee,#7063ff);
+  color:#100b26;
+  box-shadow:0 8px 18px rgba(43,207,238,.12)
 }
 
 .btn-ios{
-  background:linear-gradient(90deg,#d1d4df,#969bb3);
-  color:#181729;
-  box-shadow:0 5px 16px rgba(150,155,180,.1);
+  background:linear-gradient(90deg,#c0bfd0,#8d88b7);
+  color:#17102b;
+  box-shadow:0 8px 18px rgba(155,130,210,.12)
 }
 
-/* Support */
-
-.support-area{
-  text-align:center;
-  margin-top:35px;
-  width:100%;
-}
-
-.support-text{
-  font-size:12px;
-  color:#9589b2;
-  margin-bottom:14px;
-}
-
+/* SUPPORT - SOFTER COLOR */
 .btn-pink{
   display:inline-flex;
-  justify-content:center;
   align-items:center;
-  gap:10px;
-  width:auto;
-  max-width:300px;
-  padding:13px 30px;
-  border-radius:999px;
-  background:linear-gradient(100deg,#4e4168,#67517f);
-  color:#e8dcff;
-  border:1px solid rgba(185,157,220,.22);
-  box-shadow:0 4px 12px rgba(75,54,110,.12);
+  justify-content:center;
+  gap:8px;
   text-decoration:none;
-  font-size:12px;
-  font-weight:700;
-  transition:.3s;
+  background:rgba(190,100,165,.08);
+  color:#d995cc;
+  border:1px solid rgba(217,125,195,.45);
+  margin-top:18px;
+  max-width:300px;
+  border-radius:999px;
+  padding:13px 22px;
+  font-size:13px;
+  font-weight:800;
+  transition:filter .2s,transform .2s
 }
 
 .btn-pink:hover{
-  filter:brightness(1.12);
-  transform:translateY(-2px);
-  box-shadow:0 7px 18px rgba(75,54,110,.2);
+  filter:brightness(1.15);
+  transform:translateY(-2px)
 }
 
-/* Footer */
-
-footer{
-  margin-top:45px;
-  font-size:10px;
-  color:#716588;
-  letter-spacing:2px;
-  text-align:center;
+/* INSTALLATION GUIDE */
+.btn-guide{
+  background:linear-gradient(90deg,#25d6eb,#6c67ff);
+  color:#120b26;
+  box-shadow:none;
+  margin-top:12px;
+  cursor:pointer;
+  border:0;
+  width:100%
 }
 
-/* Tablet */
+.guide{
+  margin-top:12px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  background:rgba(21,12,46,.92)
+}
 
+.guide summary{
+  list-style:none;
+  cursor:pointer;
+  padding:16px 18px;
+  font-weight:850;
+  color:var(--cyan);
+  font-size:13px
+}
+
+.guide summary::-webkit-details-marker{display:none}
+
+.guide summary:after{
+  content:"⌄";
+  float:right;
+  color:var(--pink)
+}
+
+.guide[open] summary:after{content:"⌃"}
+
+.guide-body{
+  padding:0 18px 17px;
+  color:#c0b8db;
+  font-size:13px;
+  line-height:1.75
+}
+
+.guide-body strong{
+  display:block;
+  color:#fff;
+  margin-top:12px
+}
+
+.guide-body ol{
+  padding-left:20px;
+  margin:5px 0
+}
+
+/* FOOTER */
+.footer{
+  text-align:left;
+  border-top:1px solid rgba(86,67,127,.55);
+  padding:20px 0 10px;
+  color:#a69bc7;
+  font-size:11px;
+  line-height:1.7
+}
+
+.footer strong{
+  display:block;
+  color:#e6ddff;
+  font-size:12px
+}
+
+/* TABLET */
 @media(min-width:601px) and (max-width:850px){
   .cards{
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr))
   }
 
   .download-card:nth-child(3){
     grid-column:1/-1;
-    aspect-ratio:1.5/1;
+    aspect-ratio:1.5/1
   }
 }
 
-/* Mobile */
-
+/* MOBILE */
 @media(max-width:600px){
-  .container{
-    padding:40px 0 25px;
-  }
+  body{padding:26px 16px}
 
-  .header{
-    margin-bottom:30px;
-  }
+  .hero{padding:8px 0 24px}
+
+  .content{padding:0 0 20px}
 
   .cards{
     grid-template-columns:1fr;
-    max-width:340px;
-    gap:16px;
+    gap:12px
   }
 
   .download-card{
-    aspect-ratio:1/1;
-    padding:22px;
-  }
-
-  h1{
-    font-size:32px;
-  }
-
-  .subtitle{
-    font-size:13px;
-    padding:0 10px;
+    padding:19px 18px;
+    border-radius:20px;
+    aspect-ratio:1/1
   }
 
   .icon-box{
-    width:65px;
-    height:65px;
-    font-size:30px;
-    margin-bottom:15px;
+    width:58px;
+    height:58px;
+    font-size:29px;
+    margin-bottom:15px
   }
 
-  .support-area{
-    margin-top:28px;
+  .card-title{font-size:17px}
+
+  .btn{
+    font-size:12px;
+    padding:12px 11px
   }
+
+  .hero p{font-size:13px}
+
+  h1{font-size:clamp(28px,9vw,38px)}
+
+  .btn-pink{max-width:none}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="shell">
 
-  <header class="header">
-    <div class="label">03 // EMULATOR TOOLS</div>
-    <h1>Emulator [Tools]</h1>
-    <p class="subtitle">
-      Koleksi emulator retro untuk perangkat favoritmu.
+  <header class="hero">
+    <div class="pill">01 // EMULATOR TOOLS</div>
+
+    <h1>Emulator <span>[Tools]</span></h1>
+
+    <p>
+      Koleksi emulator retro untuk perangkat favoritmu.<br>
       Pilih platform dan mulai nostalgia gaming.
     </p>
   </header>
 
-  <section class="cards">
+  <section class="content">
 
-    <!-- PC -->
+    <h2 class="section-title">02 // DOWNLOAD CENTER</h2>
 
-    <article class="download-card">
-      <div class="icon-box">🖥️</div>
-      <h2 class="card-title">Emulator PC</h2>
-      <p class="card-desc">Windows · Desktop Gaming</p>
+    <div class="cards">
 
-      <a class="btn btn-pc"
-         href="https://www.mesen.ca/"
-         target="_blank"
-         rel="noopener noreferrer">
-        ↗ DOWNLOAD PC
-      </a>
-    </article>
+      <!-- PC -->
+      <article class="download-card">
+        <div class="icon-box pc" aria-hidden="true">▣</div>
 
-    <!-- Android -->
+        <h3 class="card-title">Emulator PC</h3>
+        <p class="card-desc">Windows · NES Emulator</p>
 
-    <article class="download-card">
-      <div class="icon-box android">🎮</div>
-      <h2 class="card-title">Emulator Android</h2>
-      <p class="card-desc">Android · Mobile Gaming</p>
+        <a class="btn btn-blue"
+           href="https://www.mesen.ca/"
+           id="pc-download"
+           target="_blank"
+           rel="noopener noreferrer">
+          ⬇️ Download PC
+        </a>
+      </article>
 
-      <a class="btn btn-android"
-         href="https://sourceforge.net/projects/nesoid/files/latest/download"
-         target="_blank"
-         rel="noopener noreferrer">
-        ↗ DOWNLOAD ANDROID
-      </a>
-    </article>
+      <!-- ANDROID -->
+      <article class="download-card">
+        <div class="icon-box mobile" aria-hidden="true">⬡</div>
 
-    <!-- iOS -->
+        <h3 class="card-title">Emulator Android</h3>
+        <p class="card-desc">Android · APK</p>
 
-    <article class="download-card">
-      <div class="icon-box ios">📱</div>
-      <h2 class="card-title">Emulator iOS</h2>
-      <p class="card-desc">iPhone &amp; iPad · App Store</p>
+        <a class="btn btn-green"
+           href="https://sourceforge.net/projects/nesoid/files/latest/download"
+           id="android-download"
+           target="_blank"
+           rel="noopener noreferrer">
+          ⬇️ Download Android
+        </a>
+      </article>
 
-      <a class="btn btn-ios"
-         href="https://apps.apple.com/id/app/enes-nes-snes-retro-emu/id6499447166"
-         target="_blank"
-         rel="noopener noreferrer">
-        ↗ DOWNLOAD iOS
-      </a>
-    </article>
+      <!-- IOS -->
+      <article class="download-card">
+        <div class="icon-box ios" aria-hidden="true">◉</div>
+
+        <h3 class="card-title">Emulator iOS</h3>
+        <p class="card-desc">iOS · iPhone &amp; iPad</p>
+
+        <a class="btn btn-ios"
+           href="https://apps.apple.com/id/app/enes-nes-snes-retro-emu/id6499447166"
+           id="ios-download"
+           target="_blank"
+           rel="noopener noreferrer">
+          ⬇️ Download iOS
+        </a>
+      </article>
+
+    </div>
+
+    <!-- SUPPORT -->
+    <a class="btn btn-pink"
+       href="https://sociabuzz.com/toobey/tribe"
+       id="support-link"
+       target="_blank"
+       rel="noopener noreferrer">
+      ♡ &nbsp; Support Saya &nbsp; ↗
+    </a>
+
+    <!-- INSTALLATION GUIDE -->
+    <details class="guide">
+
+      <summary>▤ &nbsp; Panduan Instalasi Lengkap</summary>
+
+      <div class="guide-body">
+
+        <strong>🪟 Instalasi Emulator di PC / Windows</strong>
+
+        <ol>
+          <li>Tekan tombol <b>Download PC</b> dan simpan file emulator di komputer.</li>
+          <li>Jika file berupa ZIP, klik kanan file lalu pilih <b>Extract All / Ekstrak Semua</b>. Tunggu sampai proses selesai.</li>
+          <li>Buka folder hasil ekstrak. Cari file aplikasi emulator (biasanya berekstensi <b>.exe</b>) lalu klik dua kali untuk menjalankannya.</li>
+          <li>Jika Windows menampilkan konfirmasi keamanan, pastikan file berasal dari sumber yang kamu percaya sebelum memilih untuk menjalankan.</li>
+          <li>Di dalam emulator, buka menu <b>File → Open</b> (atau menu sejenis), lalu pilih file game NES yang kamu miliki dan kompatibel.</li>
+          <li>Untuk mengatur kontrol, buka menu <b>Settings / Input / Controls</b> pada emulator. Atur tombol keyboard atau controller sesuai kebutuhan.</li>
+        </ol>
+
+        <strong>🤖 Instalasi Emulator di Android</strong>
+
+        <ol>
+          <li>Tekan tombol <b>Download Android</b> dan tunggu APK selesai diunduh.</li>
+          <li>Buka file APK dari notifikasi download atau folder <b>Download</b>.</li>
+          <li>Jika Android meminta izin instalasi dari sumber tersebut, buka pengaturan yang ditampilkan dan izinkan hanya untuk aplikasi/file yang kamu percaya. Setelah selesai, kamu dapat mematikan kembali izin tersebut.</li>
+          <li>Lanjutkan proses instalasi, kemudian tekan <b>Buka</b> untuk menjalankan emulator.</li>
+          <li>Di emulator, pilih menu untuk membuka atau menambahkan game, lalu cari file NES yang kamu miliki di penyimpanan perangkat.</li>
+          <li>Jika tersedia, buka pengaturan kontrol untuk menyesuaikan tombol virtual, layar, atau controller.</li>
+        </ol>
+
+        <strong>🍎 Instalasi Emulator di iOS</strong>
+
+        <ol>
+          <li>Tekan tombol <b>Download iOS</b> untuk membuka halaman emulator di App Store.</li>
+          <li>Tekan tombol Get / Dapatkan pada halaman App Store.</li>
+          <li>Tunggu hingga aplikasi selesai dipasang di iPhone atau iPad.</li>
+          <li>Buka aplikasi emulator dan ikuti petunjuk yang tersedia di dalam aplikasi.</li>
+        </ol>
+
+        <strong>💡 Tips jika emulator tidak bisa dibuka</strong>
+
+        <ol>
+          <li>Pastikan file unduhan selesai dan tidak rusak; unduh ulang jika perlu.</li>
+          <li>Pastikan versi emulator sesuai perangkat dan sistem operasi.</li>
+          <li>Gunakan file game yang sesuai dengan emulator serta kamu punya hak untuk menggunakannya.</li>
+          <li>Unduh aplikasi hanya dari sumber tepercaya dan periksa file sebelum instalasi.</li>
+        </ol>
+
+      </div>
+    </details>
 
   </section>
 
-  <!-- Support -->
-
-  <div class="support-area">
-    <p class="support-text">
-      Jika tools ini bermanfaat, kamu bisa mendukung pengembang.
-    </p>
-
-    <a class="btn-pink"
-       href="https://sociabuzz.com/toobey/tribe"
-       target="_blank"
-       rel="noopener noreferrer">
-      ♥ &nbsp; SUPPORT SAYA &nbsp; ↗
-    </a>
-  </div>
-
-  <footer>
-    EMULATOR [TOOLS] · RETRO EMULATOR TOOLS · PC, ANDROID &amp; IOS
+  <!-- FOOTER -->
+  <footer class="footer">
+    <strong>Emulator [Tools]</strong>
+    RETRO EMULATOR TOOLS • PC, ANDROID &amp; IOS<br>
+    <span>© <span id="year"></span> Emulator [Tools]</span>
   </footer>
 
-</div>
+</main>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
